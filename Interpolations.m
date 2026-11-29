@@ -10,7 +10,7 @@ function [nev, y] = neville(x_i, y_i, x)
 
   for i = 1:n
     nev(i, 1) = y_i(i);
-  endfor
+  end
 
   for i = 2:n
     for j = i:n
@@ -20,12 +20,12 @@ function [nev, y] = neville(x_i, y_i, x)
       else
         nev(j, i) = ((x-x_i(j-i+1))*nev(j, i-1) - (x-x_i(j))*nev(j-1, i-1)) ...
                     / (x_i(j)-x_i(j-i+1));
-      endif
-    endfor
-  endfor
+      end
+    end
+  end
 
   y = nev(n, n);
-endfunction
+end
 
 function [div_diff, y] = divided_difference(x_i, y_i, x)
   n = length(x_i);
@@ -34,14 +34,14 @@ function [div_diff, y] = divided_difference(x_i, y_i, x)
 
   for i = 1:n
     div_diff(i, 1) = y_i(i);
-  endfor
+  end
 
   for i = 2:n
     for j = i:n
       div_diff(j, i) = (div_diff(j, i-1)-div_diff(j-1, i-1)) ...
                      / (x_i(j)-x_i(j-i+1));
-    endfor
-  endfor
+    end
+  end
 
   if nargin > 2
     y = y_i(1);
@@ -50,12 +50,12 @@ function [div_diff, y] = divided_difference(x_i, y_i, x)
       fact = 1;
       for j = 1:i-1
         fact *= x - x_i(j);
-      endfor
+      end
 
       y += div_diff(i, i)*fact;
-    endfor
-  endif
-endfunction
+    end
+  end
+end
 
 function [cube, y] = cubic_spline(x_i, y_i, x)
   n = length(x_i);
@@ -72,15 +72,15 @@ function [cube, y] = cubic_spline(x_i, y_i, x)
 
       if i > 1
         b(i) = 3*(y_i(i+1)-y_i(i)) / h(i) - 3*(y_i(i)-y_i(i-1)) / h(i-1);
-      endif
-    endif
-  endfor
+      end
+    end
+  end
 
   for i = 2:n-1
     A(i, i-1) = h(i-1);
     A(i, i) = 2*(h(i-1)+h(i));
     A(i, i+1) = h(i);
-  endfor
+  end
 
   c = A \ transpose(b);
 
@@ -88,7 +88,7 @@ function [cube, y] = cubic_spline(x_i, y_i, x)
     cube(i, 2) = (y_i(i+1)-y_i(i)) / h(i) - h(i)*(c(i+1)+2*c(i)) / 3;
     cube(i, 3) = c(i);
     cube(i, 4) = (c(i+1)-c(i)) / (3*h(i));
-  endfor
+  end
 
   if nargin > 2
     y = 0;
@@ -98,15 +98,15 @@ function [cube, y] = cubic_spline(x_i, y_i, x)
       # To find the segment x belongs in
       if x < x_i(seg+1)
         break
-      endif
+      end
       seg += 1;
-    endwhile
+    end
 
     for i = 1:4
       y += cube(seg, i) * (x-x_i(seg))^(i-1);
-    endfor
-  endif
-endfunction
+    end
+  end
+end
 
 function [herm, y] = hermite(x_i, y_i, y1_i, x)
   n = length(x_i);
@@ -124,15 +124,15 @@ function [herm, y] = hermite(x_i, y_i, y1_i, x)
         continue
     else
       herm(i, 2) = (herm(i, 1) - herm(i-1, 1)) / (z_i(i) - z_i(i-1));
-    endif
-  endfor
+    end
+  end
 
   for i = 3:2*n
     for j = i:2*n
       herm(j, i) = (herm(j, i-1)-herm(j-1, i-1)) ...
                  / (z_i(j)-z_i(j-i+1));
-    endfor
-  endfor
+    end
+  end
 
   if nargin > 2
     y = y_i(1);
@@ -141,12 +141,12 @@ function [herm, y] = hermite(x_i, y_i, y1_i, x)
       fact = 1;
       for j = 1:i-1
         fact *= x - z_i(j);
-      endfor
+      end
 
       y += herm(i, i)*fact;
-    endfor
-  endif
-endfunction
+    end
+  end
+end
 
 x_i = [0, 1, 2, 4];
 y_i = [1, 3, 9, 33];
