@@ -150,11 +150,11 @@ tol = 1e-9; # Error tolerance
 
 printf("Bisection:\n")
 [sol, err] = bisection(@f, 1/2, pi/4, @abs_err, N, tol)
-printf("\nFixed point:\n")
+printf("\nFixed Point:\n")
 [sol, err] = fixed_point(@g, pi/4, @abs_err, N, tol)
 printf("\nNewton:\n")
 [sol, err] = newton(@f, @f1, pi/4, @abs_err, N, tol)
 printf("\nSecant:\n")
 [sol, err] = secant(@f, 1/2, pi/4, @abs_err, N, tol)
-printf("\nFalse position:\n")
+printf("\nFalse Position:\n")
 [sol, err] = false_pos(@f, 1/2, pi/4, @abs_err, N, tol)
