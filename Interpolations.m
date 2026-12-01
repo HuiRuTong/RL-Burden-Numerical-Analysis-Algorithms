@@ -1,5 +1,25 @@
 clc; clear; close all;
 
+function y = lagrange(x_i, y_i, x)
+  # P_2(x) uses 3 points, P_3(x) uses 4 etc
+
+  n = length(x_i);
+  y = 0;
+
+  for i = 1:n
+    l = 1;
+    for j = 1:n
+      if j == i
+        continue
+      end
+
+      l *= (x-x_i(j)) / (x_i(i) - x_i(j));
+    end
+
+    y += y_i(i)*l;
+  end
+end
+
 function [nev, y] = neville(x_i, y_i, x)
   # There's no point to using this method
   # if you dont't want the value at a specific point, x
@@ -152,7 +172,9 @@ x_i = [0, 1, 2, 4];
 y_i = [1, 3, 9, 33];
 y1_i = [2, 5, 6, 8];
 
-printf("Neville:\n")
+printf("Lagrange Polynomial:\n")
+value = lagrange(x_i, y_i, 2.5)
+printf("\nNeville:\n")
 [table, value] = neville(x_i, y_i, 2.5)
 printf("\nDivided DIfference:\n")
 [table, value] = divided_difference(x_i, y_i, 2.5)
