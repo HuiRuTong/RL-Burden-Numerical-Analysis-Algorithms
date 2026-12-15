@@ -25,7 +25,7 @@ function [nev, y] = neville(x_i, y_i, x)
   # if you dont't want the value at a specific point, x
 
   n = length(x_i);
-  div_diff = zeros(n, n);
+  nev = nan(n, n);
   y = nan;
 
   for i = 1:n
@@ -49,7 +49,7 @@ end
 
 function [div_diff, y] = divided_difference(x_i, y_i, x)
   n = length(x_i);
-  div_diff = zeros(n, n-1);
+  div_diff = nan(n, n);
   y = nan;
 
   for i = 1:n
@@ -82,7 +82,7 @@ function [cube, y] = cubic_spline(x_i, y_i, x)
   h = zeros(1, n-1);
   A = zeros(n, n); A(1, 1) = 1; A(n, n) = 1;
   b = zeros(1, n); b(1) = 0; b(n) = 0;
-  cube = zeros(n-1, 4);
+  cube = nan(n-1, 4);
   y = nan;
 
   for i = 1:n
@@ -131,7 +131,7 @@ end
 function [herm, y] = hermite(x_i, y_i, y1_i, x)
   n = length(x_i);
   z_i = zeros(1, 2*n);
-  herm = zeros(2*n, 2*n-1);
+  herm = nan(2*n, 2*n);
   y = nan;
 
   for i = 1:2*n
