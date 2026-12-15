@@ -8,4 +8,6 @@ the code is cross-compatible, but unless I've used some weird functions, it shou
 It only includes algorithms from the following chapters:
 1. Chapter 2: Solutions of Equations in One Variable
 2. Chapter 3: Interpolation and Polynomial Approximations
-3. More to be added
+3. Chapter 4: Numerical Differentiation and Integration
+4. IVP solvers (wip)
+5. Linear equations (wip)
